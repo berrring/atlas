@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Interactive 3D knowledge graph explorer with gap detection and optimal study route solver." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>ATLAS — 3D Knowledge Graph Explorer</title>
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark">A</span>
+        <div>
+          <div class="brand-title">ATLAS</div>
+          <div class="brand-sub">3D Knowledge Graph &amp; Study Route Explorer</div>
+        </div>
+      </div>
+      <div class="domain-tabs" id="domainTabs"></div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel">
+        <div class="canvas-toolbar">
+          <span class="hint">Drag to orbit · Scroll to zoom · Click any node</span>
+          <div class="tool-btns">
+            <button class="btn" id="gapsBtn">Highlight Gaps</button>
+            <button class="btn primary" id="routeBtn">Compute Study Route</button>
+            <button class="btn" id="resetBtn">Reset View</button>
+          </div>
+        </div>
+        <canvas id="graphCanvas"></canvas>
+        <div class="legend">
+          <span><i class="sw sage"></i>Mastered</span>
+          <span><i class="sw terra"></i>Knowledge Gap</span>
+          <span><i class="sw ink"></i>On Study Route</span>
+          <span><i class="sw stone"></i>In Progress</span>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="card">
+          <div class="kicker">SELECTED NODE</div>
+          <h2 id="nodeTitle">Select a concept</h2>
+          <p id="nodeDesc" class="muted">Click a node in the 3D graph to inspect prerequisites, toggle mastery, or route a path to it.</p>
+          <div class="node-meta" id="nodeMeta"></div>
+          <button class="btn primary full" id="toggleMasteryBtn" disabled>Mark as Mastered</button>
+        </div>
+
+        <div class="card">
+          <div class="kicker">OPTIMAL STUDY ROUTE</div>
+          <ol id="routeList" class="route-list">
+            <li class="muted">Click "Compute Study Route" to calculate the topological path through unmastered prerequisites.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="kicker">IMPORT OUTLINE OR LINKS</div>
+          <textarea id="importBox" rows="4" placeholder="API Gateway -> Auth Service&#10;Auth Service -> JWT Tokens&#10;API Gateway -> Rate Limiter"></textarea>
+          <button class="btn full" id="importBtn">Build Custom Graph</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
