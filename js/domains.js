@@ -1,0 +1,52 @@
+export const DOMAINS = {
+  sys: {
+    name: 'System Design',
+    nodes: [
+      { id: 'http', label: 'HTTP / REST', level: 1, done: true, desc: 'Stateless request-response semantics, caching headers, and idempotency.' },
+      { id: 'dns', label: 'DNS & Anycast', level: 1, done: true, desc: 'Domain resolution, TTL trade-offs, and global edge routing.' },
+      { id: 'lb', label: 'Load Balancer', level: 2, done: true, desc: 'L4/L7 traffic distribution, health checks, and sticky sessions.' },
+      { id: 'cache', label: 'Redis Cache', level: 2, done: false, desc: 'Read-through caching, TTL invalidation, and stampede mitigation.' },
+      { id: 'db', label: 'Relational DB', level: 2, done: true, desc: 'B-Tree indexing, ACID transactions, and connection pooling.' },
+      { id: 'shard', label: 'Sharding', level: 3, done: false, desc: 'Consistent hashing, partition keys, and cross-shard joins.' },
+      { id: 'queue', label: 'Message Queue', level: 2, done: false, desc: 'Async backpressure, consumer groups, and dead-letter queues.' },
+      { id: 'obs', label: 'Observability', level: 3, done: false, desc: 'Structured logs, RED metrics, and distributed OpenTelemetry traces.' },
+      { id: 'cb', label: 'Circuit Breaker', level: 3, done: false, desc: 'Fail-fast shedding to prevent cascading outages across services.' },
+      { id: 'cdn', label: 'Edge CDN', level: 2, done: true, desc: 'Static asset caching and edge compute near users.' },
+      { id: 'rl', label: 'Rate Limiter', level: 3, done: false, desc: 'Token bucket and sliding window quotas enforced at the gateway.' },
+    ],
+    edges: [
+      ['dns','lb'], ['dns','cdn'], ['http','lb'], ['http','cdn'], ['lb','cache'],
+      ['lb','db'], ['lb','queue'], ['db','shard'], ['cache','rl'], ['queue','cb'],
+      ['lb','rl'], ['db','obs'], ['queue','obs'], ['cb','obs'],
+    ],
+  },
+  ml: {
+    name: 'Machine Learning',
+    nodes: [
+      { id: 'lin', label: 'Linear Algebra', level: 1, done: true, desc: 'Vectors, matrix multiplication, eigenvalues, and projections.' },
+      { id: 'prob', label: 'Probability', level: 1, done: true, desc: 'Distributions, Bayes rule, expectation, and variance.' },
+      { id: 'grad', label: 'Gradient Descent', level: 2, done: true, desc: 'Chain rule, backpropagation, learning rate schedules, and Adam.' },
+      { id: 'loss', label: 'Loss Functions', level: 2, done: false, desc: 'Cross-entropy, MSE, contrastive loss, and calibration.' },
+      { id: 'reg', label: 'Regularization', level: 2, done: false, desc: 'Dropout, L2 weight decay, and generalization bounds.' },
+      { id: 'attn', label: 'Self-Attention', level: 3, done: false, desc: 'Scaled dot-product attention across keys, queries, and values.' },
+      { id: 'trans', label: 'Transformers', level: 3, done: false, desc: 'Positional encodings, multi-head blocks, and KV caching.' },
+      { id: 'eval', label: 'Evals & Drift', level: 3, done: false, desc: 'Benchmarks, confusion matrices, and data leakage prevention.' },
+      { id: 'rag', label: 'RAG Pipelines', level: 3, done: false, desc: 'Vector embeddings, hybrid retrieval, and reranking.' },
+    ],
+    edges: [['lin','grad'], ['prob','loss'], ['grad','loss'], ['grad','reg'], ['lin','attn'], ['attn','trans'], ['loss','eval'], ['trans','rag'], ['eval','rag']],
+  },
+  gfx: {
+    name: '3D Graphics',
+    nodes: [
+      { id: 'vec', label: 'Vectors & Quat', level: 1, done: true, desc: 'Dot/cross products, transforms, and gimbal-free rotations.' },
+      { id: 'mat', label: 'MVP Matrices', level: 1, done: true, desc: 'Model, view, and perspective projection pipelines.' },
+      { id: 'mesh', label: 'Indexed Meshes', level: 2, done: true, desc: 'Vertex buffers, normals, tangents, and UV unwrapping.' },
+      { id: 'pbr', label: 'PBR Shading', level: 2, done: false, desc: 'Metallic-roughness microfacet BRDF and Fresnel reflectance.' },
+      { id: 'shd', label: 'GLSL Shaders', level: 2, done: false, desc: 'Custom vertex displacement and fragment post-processing.' },
+      { id: 'lgt', label: 'Shadow Maps', level: 3, done: false, desc: 'Cascaded depth maps, PCF filtering, and light bias tuning.' },
+      { id: 'ibl', label: 'IBL & Env Maps', level: 3, done: false, desc: 'HDR equirectangular reflections and diffuse irradiance probes.' },
+      { id: 'opt', label: 'Draw Call Opt', level: 3, done: false, desc: 'Instancing, frustum culling, and LOD batching.' },
+    ],
+    edges: [['vec','mat'], ['mat','mesh'], ['mesh','pbr'], ['mesh','shd'], ['pbr','ibl'], ['shd','lgt'], ['mesh','opt'], ['lgt','opt']],
+  },
+};
