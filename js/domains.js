@@ -49,4 +49,17 @@ export const DOMAINS = {
     ],
     edges: [['vec','mat'], ['mat','mesh'], ['mesh','pbr'], ['mesh','shd'], ['pbr','ibl'], ['shd','lgt'], ['mesh','opt'], ['lgt','opt']],
   },
+  prod: {
+    name: 'Product Strategy',
+    nodes: [
+      { id: 'icp', label: 'ICP Research', level: 1, done: true, desc: 'Interviews, jobs-to-be-done, and acute pain discovery.' },
+      { id: 'pos', label: 'Positioning', level: 1, done: true, desc: 'Unique differentiation vs alternatives in the user mind.' },
+      { id: 'dist', label: 'Distribution', level: 2, done: false, desc: 'Repeatable organic, content, or outbound acquisition loops.' },
+      { id: 'act', label: 'Activation', level: 2, done: false, desc: 'Shortest path to the first unmistakable aha moment.' },
+      { id: 'ret', label: 'Retention', level: 3, done: false, desc: 'Habit loops, switching costs, and weekly active cohorts.' },
+      { id: 'price', label: 'Pricing', level: 2, done: false, desc: 'Value metric alignment and willingness-to-pay testing.' },
+      { id: 'moat', label: 'Defensibility', level: 3, done: false, desc: 'Data flywheels, ecosystem lock-in, and brand trust.' },
+    ],
+    edges: [['icp','pos'], ['pos','dist'], ['pos','price'], ['dist','act'], ['act','ret'], ['price','moat'], ['ret','moat']],
+  },
 };
